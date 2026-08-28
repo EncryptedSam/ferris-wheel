@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="scenic" style="width: 594px; height: 594px">
+      <div class="sky-water"></div>
+      <div class="shooting-star"></div>
+
+      <!-- stars start-->
+      <div class="star-1"></div>
+      <div class="star-2"></div>
+      <div class="star-3"></div>
+      <div class="star-4"></div>
+      <!-- stars end-->
+
+      <!-- moon start-->
+      <div class="moon"></div>
+      <!-- moon end-->
+
+      <!-- clouds start-->
+      <div class="cloud-sm"></div>
+      <div class="cloud-md"></div>
+      <div class="cloud-lg"></div>
+      <div class="cloud-lg-2"></div>
+      <!-- clouds end-->
+
+      <div class="wheel">
+        <div class="spokes-holder"></div>
+        <div class="wheel-ring-lg"></div>
+        <div class="wheel-ring-sm"></div>
+        <div class="wheel-ring-md"></div>
+      </div>
+
+      <div class="supporting-stand"></div>
+
+      <div class="fence-railing"></div>
+
+      <div class="boat"></div>
+
+      <div class="sky-glow"></div>
+    </div>
+
+    <script>
+      const spokesHolder = document.querySelector(".spokes-holder");
+
+      for (let i = 0; i < 24; i++) {
+        const angle = i * 15; // 360 / 24 = 15deg
+
+        spokesHolder.insertAdjacentHTML(
+          "beforeend",
+          `
+        <div class="spoke" style="transform: rotate(${angle}deg);">
+            <div class="spoke-inner"></div>
+            <div class="pod-container">
+                <div class="pod" style="transform: rotate(-${angle}deg);"></div>
+            </div>
+        </div>
+        `,
+        );
+      }
+    </script>
+
+    <style>
+      html,
+      body,
+      #root {
+        height: 100%;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        background-repeat: no-repeat;
+      }
+
+      .wheel {
+        position: absolute;
+        height: 190px;
+        width: 190px;
+        top: 146px;
+        left: 207px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .wheel-ring-lg {
+        position: absolute;
+        width: 192px;
+        height: 192px;
+        border: 3px solid #fffdb7;
+        border-radius: 100%;
+      }
+
+      .wheel-ring-md {
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        border: 3px solid #fffdb7;
+        border-radius: 100%;
+      }
+
+      .wheel-ring-sm {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        background-color: #c46b82;
+        border-radius: 100%;
+      }
+
+      .spokes-holder {
+        position: absolute;
+        width: 0px;
+        height: 0px;
+        animation: spin-wheel 20s linear infinite;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .spoke {
+        position: absolute;
+        width: 95px;
+        height: 3px;
+        background-color: #c8adb8;
+        border-radius: 2px;
+        transform-origin: left center;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      @keyframes spin-wheel {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .pod-container {
+        position: absolute;
+        width: 0px;
+        height: 0px;
+        left: calc(100% + 6px);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        animation: spin-pod 20s linear infinite;
+      }
+
+      @keyframes spin-pod {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(-360deg);
+        }
+      }
+
+      .pod {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        background-image: url("./public/pod.svg");
+        background-position: bottom center;
+      }
+
+      .spoke-inner {
+        width: 36px;
+        height: 100%;
+        background-color: #f2b0af;
+        border-radius: 2px;
+      }
+
+      body {
+        height: 100dvh;
+        min-height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #1e1e1e;
+      }
+
+      .scenic {
+        position: relative;
+        border-radius: 100%;
+        overflow: hidden;
+        flex-shrink: 0;
+        transform: scale(0.62);
+      }
+
+      .moon {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        top: 122px;
+        left: 455px;
+        background-image: url("./public/moon.svg");
+      }
+
+      .fence-railing {
+        position: absolute;
+        top: 344px;
+        left: 218px;
+        width: 378px;
+        height: 10px;
+        background-image: url("./public/fence-railing.svg");
+      }
+
+      .sky-water {
+        position: absolute;
+        top: 0%;
+        left: 0%;
+        width: 100%;
+        height: 100%;
+        background-image: url("./public/sky-water.svg");
+      }
+
+      .sky-glow {
+        position: absolute;
+        top: 144px;
+        left: -55px;
+        width: 649px;
+        height: 416px;
+        background-image: url("./public/sky-glow.svg");
+      }
+
+      .supporting-stand {
+        position: absolute;
+        top: 239px;
+        left: 239px;
+        width: 130.46px;
+        height: 114.51px;
+        background-image: url("./public/supporting-stand.svg");
+      }
+
+      .shooting-star {
+        position: absolute;
+        margin: auto;
+        top: 0px;
+        left: 0px;
+        right: 0px;
+        bottom: 0px;
+        width: 479px;
+        height: 479px;
+        background-image: url("./public/commet.svg");
+        animation: spin 20s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(100deg);
+          opacity: 0;
+        }
+
+        25% {
+          opacity: 0;
+        }
+
+        26% {
+          opacity: 1;
+        }
+
+        35% {
+          opacity: 0;
+        }
+
+        100% {
+          opacity: 0;
+          transform: rotate(-260deg);
+        }
+      }
+
+      [class*="star-"] {
+        position: absolute;
+        animation: twinkle 20s infinite ease-in-out;
+        width: 2px;
+        height: 2px;
+        background-image: url("./public/star.svg");
+        opacity: 0.2;
+      }
+
+      .star-1 {
+        top: 54px;
+        left: 385px;
+      }
+
+      .star-2 {
+        top: 72px;
+        left: 415px;
+        animation-delay: 2.5s;
+      }
+
+      .star-3 {
+        top: 32px;
+        left: 249px;
+        animation-delay: 4s;
+      }
+
+      .star-4 {
+        top: 270px;
+        left: 530px;
+        animation-delay: 1s;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.4;
+        }
+
+        50% {
+          opacity: 1;
+        }
+      }
+
+      [class*="cloud-"] {
+        position: absolute;
+      }
+
+      .cloud-sm {
+        width: 56px;
+        height: 40px;
+        top: 125px;
+        left: 164px;
+        background-image: url("./public/cloud-sm.svg");
+        animation: drifting-sm 35s linear infinite;
+        animation-delay: -25s;
+      }
+
+      @keyframes drifting-sm {
+        0% {
+          left: 100%;
+        }
+
+        100% {
+          left: -40px;
+        }
+      }
+
+      .cloud-md {
+        width: 97px;
+        height: 46px;
+        top: 95px;
+        left: 314px;
+        background-image: url("./public/cloud-md.svg");
+        animation: drifting-lg 50s linear infinite;
+        animation-delay: -18s;
+      }
+
+      @keyframes drifting-md {
+        0% {
+          left: 100%;
+        }
+
+        100% {
+          left: -97px;
+        }
+      }
+
+      .cloud-lg,
+      .cloud-lg-2 {
+        width: 191px;
+        height: 81px;
+      }
+
+      .cloud-lg {
+        top: 160px;
+        left: 445px;
+        background-image: url("./public/cloud-lg.svg");
+        animation: drifting-lg-2 55s linear infinite;
+        animation-delay: -12s;
+      }
+
+      @keyframes drifting-lg {
+        0% {
+          left: 100%;
+        }
+
+        100% {
+          left: -191px;
+        }
+      }
+
+      .cloud-lg-2 {
+        top: 170px;
+        left: -72px;
+        background-image: url("./public/cloud-lg.svg");
+        animation: drifting-lg-2 55s linear infinite;
+        animation-delay: -47s;
+      }
+
+      @keyframes drifting-lg-2 {
+        0% {
+          left: 100%;
+        }
+
+        100% {
+          left: -191px;
+        }
+      }
+
+      .boat {
+        position: absolute;
+        width: 131px;
+        height: 181px;
+        top: 297px;
+        background-image: url("./public/boat-3.svg");
+        animation: sail 60s linear infinite;
+      }
+
+      @keyframes sail {
+        0% {
+          left: -131px;
+        }
+
+        100% {
+          left: 100%;
+        }
+      }
+    </style>
+  </body>
+</html>
+
+
+
+<!-- 
+https://dribbble.com/liushui
+-->
